@@ -2,7 +2,7 @@ version: "3.8"
 services:
   web:
     hostname: ${NETWORK_NAME}_${SERVICE_NAME}
-    image: pkorduan/kvwmap-server:2.2.22
+    image: pkorduan/kvwmap-server:2.3.7
     container_name: ${NETWORK_NAME}_${SERVICE_NAME}
     restart: "always"
     environment:
@@ -30,7 +30,7 @@ services:
       - ./apache2/mods-available:/etc/apache2/mods-available
       - ./apache2/mods-enabled:/etc/apache2/mods-enabled
       - ./cron/load_cron_files:/etc/cron.hourly/load_cron_files
-      - ./php/7.4:/etc/php/7.4
+      - ./php/8.4:/etc/php/8.4
       - ./www:/var/www
       - ./log:/var/log/apache2
       - ${USER_DIR}/networks/${NETWORK_NAME}/services/pgsql/config/.pgpass:/root/.pgpass
